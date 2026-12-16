@@ -5,7 +5,7 @@ if (process.getuid && process.getuid() === 0 && !process.env.AFF_PG_AS_NOBODY) {
 const { default: EP } = await import('embedded-postgres');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aff-e2e-')); const port = 54000 + Math.floor(Math.random() * 900);
 const pg = new EP({ databaseDir: path.join(dir, 'd'), user: 'postgres', password: 'pw', port, persistent: false, onLog: () => {}, onError: () => {} });
-let ok = false;
+let ok;
 try {
   await pg.initialise(); await pg.start();
   const url = `postgres://postgres:pw@127.0.0.1:${port}/postgres`;

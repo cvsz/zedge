@@ -14,7 +14,7 @@ const { default: EmbeddedPostgres } = await import('embedded-postgres');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aff-pg-'));
 const port = 54000 + Math.floor(Math.random() * 900);
 const pg = new EmbeddedPostgres({ databaseDir: path.join(dir, 'data'), user: 'postgres', password: 'pw', port, persistent: false, onLog: () => {}, onError: () => {} });
-let code = 1;
+let code;
 try {
   await pg.initialise(); await pg.start();
   const env = { ...process.env, AFF_TEST_PG_URL: `postgres://postgres:pw@127.0.0.1:${port}/postgres` };

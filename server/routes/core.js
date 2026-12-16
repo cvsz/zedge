@@ -27,7 +27,7 @@ export function registerCore(app, ctx) {
   });
 
   app.get('/api/meta', wrap(async (req, res) => {
-    let token = null;
+    let token;
     try { token = (await cf.get('/user/tokens/verify')).result; } catch (e) { token = { status: 'error', message: e.message }; }
     let list = [];
     let active = null;
@@ -41,7 +41,7 @@ export function registerCore(app, ctx) {
   }));
 
   // ---- allowlisted pass-through to Cloudflare ----
-  app.all('/api/cf/*', wrap(async (req, res) => {
+  app.all('/api/cf/*path', wrap(async (req, res) => {
     const cfPath = req.path.slice('/api/cf'.length);
     const perm = permissionFor(req.method, cfPath);
     if (!perm) {throw new HttpError(403, `Not permitted: ${req.method} ${cfPath}`);}
